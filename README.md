@@ -1,27 +1,44 @@
-# Portfolio
+# Pratiksha Inje | Developer Portfolio
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.3.17.
+A responsive Angular portfolio for Pratiksha Inje, a Full Stack Developer focused on Angular, .NET, Web APIs, SQL Server, real-time systems, and business applications.
 
-## Development server
+## Setup
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```bash
+npm install
+npm start
+```
 
-## Code scaffolding
+Open `http://localhost:4200/`. Create a production bundle with `npm run build`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+The portfolio is frontend-only. No backend endpoint is assumed. Contact submissions use a local validation flow and the configurable email/social links in `src/app/portfolio.data.ts`.
 
-## Build
+## Architecture
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+The app is a standalone Angular 17 application with a centralized content model:
 
-## Running unit tests
+```text
+Angular UI -> portfolio.data.ts
+Angular reactive form -> configurable mail/contact boundary
+Business application reference architecture: Angular UI -> .NET Web API -> SQL Server
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+All profile, skills, experience, project, social, resume, education, and certification content is kept in `src/app/portfolio.data.ts`.
 
-## Running end-to-end tests
+## Stack
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+![Angular](https://img.shields.io/badge/Angular-17-DD0031?logo=angular&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178C6?logo=typescript&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-responsive-1572B6?logo=css3&logoColor=white)
 
-## Further help
+## Project evidence
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The available repository contained Angular starter applications but no inspectable .NET controllers, SignalR hubs, database entities, or domain services. The project entries are therefore editable portfolio narratives based on the work supplied in the brief and do not claim unavailable metrics or employer details.
+
+## Configuration placeholders
+
+Update `src/app/portfolio.data.ts` with the real email, GitHub URL, LinkedIn URL, resume path, employer history, education, certifications, and live project links before publishing.
+
+## Deployment
+
+Live portfolio: `https://your-domain.example/`

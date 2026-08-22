@@ -14,16 +14,18 @@ describe('AppComponent', () => {
     expect(app).toBeTruthy();
   });
 
-  it(`should have the 'portfolio' title`, () => {
+  it('should expose the portfolio profile', () => {
     const fixture = TestBed.createComponent(AppComponent);
     const app = fixture.componentInstance;
-    expect(app.title).toEqual('portfolio');
+    expect(app.data.profile.name).toEqual('Pratiksha Inje');
+    expect(app.data.profile.role).toEqual('Full Stack Developer');
   });
 
-  it('should render title', () => {
+  it('should render the portfolio projects', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio');
+    expect(compiled.querySelector('h1')?.textContent).toContain('.NET & Angular');
+    expect(compiled.textContent).toContain('Goods & Venue Store Management System');
   });
 });
