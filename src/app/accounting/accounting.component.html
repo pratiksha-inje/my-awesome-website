@@ -1,0 +1,62 @@
+<section class="store-wrap">
+  <h1>Accounting</h1>
+  <form class="catalog-filters" [formGroup]="range" (ngSubmit)="load()">
+    <div><label for="report-from">From</label><input id="report-from" type="date" formControlName="from" required></div>
+    <div><label for="report-to">To</label><input id="report-to" type="date" formControlName="to" required></div>
+    <div class="store-actions"><button class="store-button" type="submit" [disabled]="busy()">Load reports</button><button class="store-secondary" type="button" (click)="exportTrial()">Export trial balance CSV</button></div>
+  </form>
+  @if (busy()) { <div class="store-skeleton" role="status">Loading accounting…</div> }
+  @if (error()) { <p class="store-error" role="alert">{{ error() }}</p> }
+  @if (status()) { <p role="status">{{ status() }}</p> }
+  <div class="catalog-grid">
+    @if (profit(); as report) {
+      <article class="store-panel"><h2>Profit and loss</h2><p>Revenue {{ report.revenue | currency:'INR' }}</p><p>Expenses {{ report.expenses | currency:'INR' }}</p><strong>Profit {{ report.profit | currency:'INR' }}</strong><button class="store-secondary" type="button" (click)="exportProfit()">Export P&amp;L CSV</button></article>
+    }
+    @if (balance(); as report) {
+      <article class="store-panel"><h2>Balance sheet</h2><p>Assets {{ report.assets | currency:'INR' }}</p><p>Liabilities {{ report.liabilities | currency:'INR' }}</p><p>Equity {{ report.equity | currency:'INR' }}</p><p>Current earnings {{ report.currentEarnings | currency:'INR' }}</p><button class="store-secondary" type="button" (click)="exportBalance()">Export balance sheet CSV</button></article>
+    }
+    @if (gst(); as report) {
+      <article class="store-panel"><h2>GST summary</h2><p>Output {{ report.output | currency:'INR' }}</p><p>Input {{ report.input | currency:'INR' }}</p><strong>Net payable {{ report.payable | currency:'INR' }}</strong></article>
+    }
+  </div>
+  <h2>Chart of accounts</h2>
+  <ul>
+    @for (account of accounts(); track account.id) {
+      <li [style.margin-left.px]="account.parentId ? 24 : 0">{{ account.code }} · {{ account.name }} · {{ account.type }}</li>
+    }
+  </ul>
+  @if (trial(); as report) {
+    <h2>Trial balance</h2>
+    <div class="report-table" role="region" aria-label="Trial balance" tabindex="0">
+      <table><thead><tr><th scope="col">Account</th><th scope="col">Debit</th><th scope="col">Credit</th></tr></thead>
+        <tbody>@for (row of report.accounts; track row.code) { <tr><th scope="row">{{ row.code }} {{ row.name }}</th><td>{{ row.debit | currency:'INR' }}</td><td>{{ row.credit | currency:'INR' }}</td></tr> }</tbody>
+        <tfoot><tr><th scope="row">Total</th><td>{{ report.debits | currency:'INR' }}</td><td>{{ report.credits | currency:'INR' }}</td></tr></tfoot>
+      </table>
+    </div>
+  }
+  <h2>Manual journal</h2>
+  <form class="store-panel" [formGroup]="form" (ngSubmit)="post()">
+    <label for="journal-date">Entry date</label><input id="journal-date" type="date" formControlName="date" required>
+    <label for="journal-description">Description</label><input id="journal-description" formControlName="description" required maxlength="400">
+    @for (line of lines.controls; track line; let i = $index) {
+      <div class="catalog-filters" [formGroup]="line">
+        <div><label [for]="'account-' + i">Account</label><select [id]="'account-' + i" formControlName="accountId"><option [ngValue]="0">Choose account</option>
+          @for (account of accounts(); track account.id) { <option [ngValue]="account.id">{{ account.code }} {{ account.name }}</option> }
+        </select></div>
+        <div><label [for]="'debit-' + i">Debit</label><input [id]="'debit-' + i" type="number" min="0" step=".01" formControlName="debit"></div>
+        <div><label [for]="'credit-' + i">Credit</label><input [id]="'credit-' + i" type="number" min="0" step=".01" formControlName="credit"></div>
+        <button class="store-secondary" type="button" [disabled]="lines.length <= 2 || busy()" (click)="removeLine(i)">Remove line</button>
+      </div>
+    }
+    <p role="status">Debit {{ debits() | currency:'INR' }} · Credit {{ credits() | currency:'INR' }} · Difference {{ debits() - credits() | currency:'INR' }}</p>
+    <div class="store-actions"><button class="store-secondary" type="button" [disabled]="busy()" (click)="addLine()">Add line</button><button class="store-button" type="submit" [disabled]="busy()">Post journal</button></div>
+  </form>
+  <h2>Posted journals</h2>
+  <div class="order-list">
+    @for (entry of journals(); track entry.id) {
+      <details class="store-panel"><summary>#{{ entry.id }} · {{ entry.entryDate | date }} · {{ entry.description }}</summary>
+        @for (line of entry.lines; track $index) { <p>Account {{ line.accountId }} · Debit {{ line.debit | currency:'INR' }} · Credit {{ line.credit | currency:'INR' }}</p> }
+      </details>
+    } @empty { <p>No posted journals in this period.</p> }
+  </div>
+</section>

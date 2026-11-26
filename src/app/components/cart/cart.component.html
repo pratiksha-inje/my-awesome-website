@@ -1,0 +1,34 @@
+<section class="store-wrap">
+  <h1>Shopping cart</h1>
+  <a routerLink="/products">Continue shopping</a>
+  @if (cart.error()) { <p class="store-error" role="alert">{{ cart.error() }}</p> }
+  @if (cart.busy()) { <p role="status">Updating cart…</p> }
+  @if (cart.items$ | async; as items) {
+    @if (!items.length && !cart.busy()) {
+      <div class="store-panel"><h2>Your cart is empty</h2><a routerLink="/products">Browse products</a></div>
+    }
+    @if (items.length) {
+      <div class="checkout-grid">
+        <div class="order-list">
+          @for (item of items; track item.productId) {
+            <article class="store-panel">
+              <h2>{{ item.productName }}</h2>
+              <p>{{ item.unitPrice | currency:'INR' }} each · {{ item.totalPrice | currency:'INR' }} total</p>
+              <div class="store-actions">
+                <button type="button" class="store-secondary" [attr.aria-label]="'Decrease quantity for ' + item.productName" [disabled]="cart.busy() || item.quantity <= 1" (click)="cart.updateQuantity(item.productId, item.quantity - 1)">−</button>
+                <span aria-live="polite">Quantity {{ item.quantity }}</span>
+                <button type="button" class="store-secondary" [attr.aria-label]="'Increase quantity for ' + item.productName" [disabled]="cart.busy() || item.quantity >= 99" (click)="cart.updateQuantity(item.productId, item.quantity + 1)">+</button>
+                <button type="button" class="store-secondary" [attr.aria-label]="'Remove ' + item.productName" [disabled]="cart.busy()" (click)="cart.removeFromCart(item.productId)">Remove</button>
+              </div>
+            </article>
+          }
+        </div>
+        <aside class="store-panel checkout-summary">
+          <h2>Order summary</h2>
+          <p><strong>Total {{ cart.getCartSummary().totalAmount | currency:'INR' }}</strong></p>
+          <a class="store-button" routerLink="/checkout">Proceed to checkout</a>
+        </aside>
+      </div>
+    }
+  }
+</section>

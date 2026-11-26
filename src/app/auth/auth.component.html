@@ -1,0 +1,33 @@
+<section class="store-wrap">
+  <div class="store-panel auth-panel">
+    <h1>Sign in to UrbanMart</h1>
+    @if (!requested()) {
+      <form [formGroup]="form" (ngSubmit)="send()">
+        <p>We’ll send a six-digit code to your email.</p>
+        <label for="store-email">Email address</label>
+        <input id="store-email" type="email" autocomplete="email" formControlName="email" required>
+        <button class="store-button" type="submit" [disabled]="form.invalid || busy()">Send code</button>
+      </form>
+    } @else {
+      <form (submit)="$event.preventDefault(); verify()">
+        <p>Enter the code sent to {{ form.controls.email.value }}. It expires after five minutes.</p>
+        <fieldset>
+          <legend>Verification code</legend>
+          <div class="otp-digits" (paste)="onPaste($event)">
+            @for (digit of digits(); track $index) {
+              <input #digit type="text" inputmode="numeric" maxlength="1" [value]="digit" [attr.aria-label]="'Digit ' + ($index + 1)"
+                [attr.autocomplete]="$first ? 'one-time-code' : 'off'" (input)="onDigit($event, $index)" (keydown.backspace)="onBackspace($event, $index)">
+            }
+          </div>
+        </fieldset>
+        <button class="store-button" type="submit" [disabled]="digits().join('').length !== 6 || busy()">Verify code</button>
+        <div class="store-actions">
+          <button class="store-secondary" type="button" [disabled]="remaining() > 0 || busy()" (click)="send()">{{ remaining() ? 'Resend in ' + remaining() + 's' : 'Resend code' }}</button>
+          <button class="store-secondary" type="button" [disabled]="busy()" (click)="changeEmail()">Change email</button>
+        </div>
+      </form>
+    }
+    @if (error()) { <p class="store-error" role="alert">{{ error() }}</p> }
+    <a routerLink="/products">Continue shopping</a>
+  </div>
+</section>

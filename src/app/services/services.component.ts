@@ -1,0 +1,12 @@
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-services',
+  standalone: true,
+  template: `
+    <section class="bg-ink px-6 py-16 text-paper lg:px-8 lg:py-24"><div class="mx-auto max-w-7xl"><div class="flex flex-wrap items-end justify-between gap-8"><div><p class="font-display text-sm font-bold uppercase tracking-[.25em] text-coral">What we do</p><h1 class="mt-5 max-w-3xl font-display text-5xl font-bold leading-none sm:text-7xl">Tools for the<br><span class="text-coral">next chapter.</span></h1></div><p class="max-w-sm leading-7 text-paper/55">From the first question to the final detail, we help ambitious teams make useful things feel inevitable.</p></div><div class="mt-16 grid auto-rows-fr gap-px overflow-hidden rounded-3xl border border-white/10 bg-white/10 sm:grid-cols-2 lg:grid-cols-3">@for (service of services; track service.title; let i = $index) {<article class="reveal group flex min-h-[21rem] flex-col bg-ink p-7 transition duration-300 hover:-translate-y-1 hover:bg-[#252523] hover:shadow-2xl" [class.stagger-1]="i % 3 === 0" [class.stagger-2]="i % 3 === 1" [class.stagger-3]="i % 3 === 2"><div class="flex items-start justify-between"><div class="text-4xl transition duration-300 group-hover:scale-110">{{ service.icon }}</div><span class="text-sm text-paper/30">0{{ i + 1 }}</span></div><div class="mt-auto"><h2 class="font-display text-2xl font-bold">{{ service.title }}</h2><p class="mt-4 leading-7 text-paper/60">{{ service.description }}</p><span class="mt-6 inline-block text-coral opacity-0 transition group-hover:opacity-100">Explore ↗</span></div></article>}</div></div></section>
+  `
+})
+export class ServicesComponent {
+  services = [{ icon: '💻', title: 'Web design', description: 'Distinctive interfaces with a clear point of view and a frictionless path forward.' }, { icon: '📱', title: 'Product strategy', description: 'A practical map from a promising idea to something people can actually use.' }, { icon: '☁️', title: 'Cloud systems', description: 'Flexible, observable infrastructure that supports your team as it grows.' }, { icon: '✦', title: 'Brand identity', description: 'A visual language that makes your value obvious before a word is read.' }, { icon: '📈', title: 'Growth design', description: 'Experiments and experiences that turn attention into lasting momentum.' }, { icon: '🔧', title: 'Engineering', description: 'Fast, accessible builds made with care and the right amount of technology.' }];
+}

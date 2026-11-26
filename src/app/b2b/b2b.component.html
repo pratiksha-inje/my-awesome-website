@@ -1,0 +1,62 @@
+<section class="store-wrap">
+  <h1>Business purchasing</h1>
+  @if (busy()) { <div class="store-skeleton" role="status">Loading organization data…</div> }
+  @if (error()) { <p class="store-error" role="alert">{{ error() }}</p> }
+  @if (status()) { <p role="status">{{ status() }}</p> }
+  @if (organizations().length) {
+    <label for="buyer-org">Organization</label>
+    <select id="buyer-org" [value]="organization()" [disabled]="busy()" (change)="changeOrganization($event)">
+      @for (org of organizations(); track org.id) { <option [value]="org.id">{{ org.name }}</option> }
+    </select>
+    @if (credit(); as available) {
+      <div class="store-panel">
+        <h2>{{ available.availableCredit | currency:'INR' }} available credit</h2>
+        <label for="credit-used">Credit utilization</label>
+        <progress id="credit-used" max="100" [value]="utilization()">{{ utilization() }}%</progress>
+        <p>{{ available.creditExposure | currency:'INR' }} used of {{ available.creditLimit | currency:'INR' }} · {{ available.paymentTermsDays }} day terms</p>
+      </div>
+      <form [formGroup]="form" (ngSubmit)="submit()">
+        <h2>Contract catalog</h2>
+        <div class="catalog-grid">
+          @for (product of products(); track product.id) {
+            <article class="store-panel">
+              <h3>{{ product.name }}</h3>
+              <p>{{ product.contractPrice | currency:'INR' }} + {{ product.taxRate }}% GST</p>
+              <p>Minimum {{ product.minimumQuantity }} · Pack {{ product.packSize }} · Stock {{ product.stock }}</p>
+              <label [for]="'b2b-' + product.id">Quantity</label>
+              <input [id]="'b2b-' + product.id" type="number" min="0" [max]="product.stock" [step]="product.packSize"
+                [value]="quantities()[product.id] || 0" (change)="quantity($event, product.id)">
+            </article>
+          }
+        </div>
+        <div class="store-panel">
+          <h2>Credit checkout</h2>
+          <label for="business-address">Delivery address</label><textarea id="business-address" formControlName="address" required></textarea>
+          <label for="supply-state">Place of supply state code</label><input id="supply-state" formControlName="placeOfSupply" placeholder="36" maxlength="2" required>
+          <p>Estimated total {{ estimate() | currency:'INR' }}</p>
+          @if (available.paymentTermsDays > 0) {
+            <p>Invoice will be issued. Payment due in {{ available.paymentTermsDays }} days.</p>
+            <button class="store-button" [disabled]="busy()" type="submit">Place credit order</button>
+          } @else { <p>Ask your organization approver to configure credit terms before ordering here.</p> }
+        </div>
+      </form>
+    }
+    <h2>Invoices</h2>
+    <div class="order-list">
+      @for (invoice of invoices(); track invoice.id) {
+        <button class="store-panel order-link" type="button" (click)="showOrder(invoice.salesOrderId)">
+          <strong>{{ invoice.invoiceNumber }}</strong><span>{{ invoice.totalAmount - invoice.amountPaid | currency:'INR' }}</span>
+          <span>{{ invoice.status }} · Due {{ invoice.dueDate | date }}</span>
+        </button>
+      } @empty { <p>No invoices yet.</p> }
+    </div>
+    @if (detail(); as selected) {
+      <div class="store-panel" role="region" aria-label="Invoice details">
+        <h2>{{ selected.invoice.invoiceNumber }}</h2><p>Order #{{ selected.order.id }} · {{ selected.order.status }}</p>
+        <p>{{ selected.invoice.totalAmount | currency:'INR' }} · Due {{ selected.invoice.dueDate | date }}</p>
+      </div>
+    }
+    <h2>Recent orders</h2>
+    @for (order of orders(); track order.id) { <p>Order #{{ order.id }} · {{ order.status }} · {{ order.totalAmount | currency:'INR' }}</p> }
+  } @else if (!busy()) { <p>Your account has no active buyer organization. Contact your organization administrator.</p> }
+</section>

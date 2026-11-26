@@ -1,0 +1,40 @@
+<section class="store-wrap">
+  <h1>Checkout</h1>
+  <a routerLink="/cart">Back to cart</a>
+  @if (loading()) { <div class="store-skeleton" role="status"><span>Loading checkout…</span></div> }
+  @if (error()) { <p class="store-error" role="alert">{{ error() }}</p> }
+  @if (!loading() && !cart()) {
+    <button class="store-secondary" type="button" (click)="loadCart()">Try again</button>
+  }
+  @if (cart(); as summary) {
+    @if (summary.items.length) {
+      <div class="checkout-grid">
+        <form class="store-panel" [formGroup]="form" (ngSubmit)="pay()">
+          <h2>Delivery address</h2>
+          <label for="delivery-name">Full name</label>
+          <input id="delivery-name" formControlName="recipient" autocomplete="name" required>
+          <label for="delivery-address">Street address</label>
+          <textarea id="delivery-address" formControlName="address" rows="3" autocomplete="street-address" required></textarea>
+          <label for="delivery-city">City</label>
+          <input id="delivery-city" formControlName="city" autocomplete="address-level2" required>
+          <label for="delivery-state">Place of supply state code</label><input id="delivery-state" formControlName="placeOfSupply" inputmode="numeric" maxlength="2" required>
+          <label for="delivery-postal">PIN code</label>
+          <input id="delivery-postal" formControlName="postalCode" inputmode="numeric" maxlength="6" autocomplete="postal-code" required>
+          @if (form.touched && form.invalid) { <p class="store-error" role="alert">Complete every field and enter a six-digit PIN code.</p> }
+          <button class="store-button" type="submit" [disabled]="paying()">{{ paying() ? 'Processing…' : proof() ? 'Retry verification' : 'Pay with Razorpay' }}</button>
+        </form>
+        <aside class="store-panel checkout-summary">
+          <h2>Order summary</h2>
+          <ul class="store-lines">
+            @for (item of summary.items; track item.id) {
+              <li><span>{{ item.name }} × {{ item.quantity }}</span><span>{{ item.price * item.quantity | currency:'INR' }}</span></li>
+            }
+            <li><strong>Total</strong><strong>{{ summary.subtotal | currency:'INR' }}</strong></li>
+          </ul>
+        </aside>
+      </div>
+    } @else {
+      <p>Your cart is empty.</p><a routerLink="/products">Browse products</a>
+    }
+  }
+</section>

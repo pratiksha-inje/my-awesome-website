@@ -1,0 +1,39 @@
+<section class="store-wrap">
+  <h1>Shop products</h1>
+  <form class="catalog-filters" [formGroup]="filters" (ngSubmit)="load()">
+    <div><label for="search">Search</label><input id="search" type="search" formControlName="search" maxlength="120" placeholder="Search products"></div>
+    <div><label for="category">Category</label><select id="category" formControlName="category"><option value="">All categories</option>
+      @for (category of categories(); track category.slug) { <option [value]="category.slug">{{ category.name }}</option> }
+    </select></div>
+    <div><label for="sort">Sort by</label><select id="sort" formControlName="sort"><option value="">Name</option><option value="price-asc">Price low to high</option><option value="price-desc">Price high to low</option></select></div>
+    <div class="store-actions"><button class="store-button" type="submit">Apply filters</button><button class="store-secondary" type="button" [attr.aria-pressed]="list()" (click)="list.set(!list())">List view</button></div>
+  </form>
+
+  @if (loading()) {
+    <div class="catalog-grid" role="status"><div class="store-skeleton">Loading products…</div><div class="store-skeleton" aria-hidden="true"></div><div class="store-skeleton" aria-hidden="true"></div></div>
+  } @else if (error()) {
+    <p class="store-error" role="alert">Products are temporarily unavailable.</p><button class="store-secondary" type="button" (click)="load()">Try again</button>
+  }
+  @if (page(); as results) {
+    @if (!results.items.length) { <p>No products match your filters.</p> }
+    <div class="catalog-grid" [class.list]="list()">
+      @for (product of results.items; track product.id) {
+        <article class="store-panel store-card">
+          @if (product.imageUrl) { <img [src]="product.imageUrl" [alt]="product.name" loading="lazy"> }
+          <p>{{ product.category }}</p>
+          <h2><a [routerLink]="['/products', product.id]">{{ product.name }}</a></h2>
+          <p>{{ product.price | currency:'INR' }}</p>
+          <p>{{ product.stock ? 'In stock' : 'Out of stock' }}</p>
+          <button class="store-button" type="button" [disabled]="!product.stock" (click)="add(product)">Add to cart</button>
+        </article>
+      }
+    </div>
+    @if (results.total > results.pageSize) {
+      <nav class="store-pagination" aria-label="Product pages">
+        <button class="store-secondary" type="button" [disabled]="results.pageNumber < 2" (click)="load(results.pageNumber - 1)">Previous</button>
+        <span>Page {{ results.pageNumber }}</span>
+        <button class="store-secondary" type="button" [disabled]="results.pageNumber * results.pageSize >= results.total" (click)="load(results.pageNumber + 1)">Next</button>
+      </nav>
+    }
+  }
+</section>
