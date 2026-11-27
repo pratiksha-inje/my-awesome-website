@@ -1,20 +1,200 @@
-<div class="site-shell">
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <header class="site-header"><nav class="nav container" aria-label="Main navigation"><a class="brand" href="#home" (click)="closeMenu()">PI<span>.</span></a><button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-label="Toggle navigation"><span>{{ menuOpen ? 'Close' : 'Menu' }}</span></button><div class="nav-links" [class.is-open]="menuOpen"><a href="#about" (click)="closeMenu()">About</a><a href="#skills" (click)="closeMenu()">Skills</a><a href="#experience" (click)="closeMenu()">Experience</a><a href="#projects" (click)="closeMenu()">Projects</a><a href="#contact" (click)="closeMenu()">Contact</a><button class="theme-button" type="button" (click)="toggleTheme()" [attr.aria-label]="isLight ? 'Switch to dark mode' : 'Switch to light mode'"><span>{{ isLight ? '◐' : '◑' }}</span></button><a class="nav-resume" [href]="data.profile.resumeUrl">Resume <span>↗</span></a></div></nav></header>
-  <main>
-    <section id="home" class="hero container"><div class="hero-copy reveal"><p class="eyebrow"><span class="status-dot"></span> Available for meaningful work</p><h1>{{ data.profile.headline }}</h1><p class="hero-description">{{ data.profile.description }}</p><div class="hero-actions"><a class="button button-primary" href="#projects">View my work <span>↘</span></a><a class="button button-quiet" href="#contact">Contact me <span>↗</span></a></div><div class="hero-stack"><span>Core stack</span>@for (tech of ['Angular', '.NET', 'SQL Server', 'SignalR']; track tech) {<b>{{ tech }}</b>}</div></div><div class="hero-visual reveal-delay" aria-label="Developer technology map"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="code-panel"><div class="window-bar"><i></i><i></i><i></i><span>portfolio.ts</span></div><pre><code><em>const</em> developer = {{ '{' }}
-  name: <strong>'Pratiksha Inje'</strong>,
-  focus: <strong>'useful systems'</strong>,
-  stack: [<strong>'Angular'</strong>, <strong>'.NET'</strong>],
-  mindset: <strong>'ship with care'</strong>
-  {{ '}' }};</code></pre><div class="code-footer"><span>●</span> building reliable things</div></div><div class="floating-label label-top">&lt; frontend /&gt;</div><div class="floating-label label-bottom">backend + data</div></div><a class="scroll-cue" href="#about"><span>Scroll to explore</span><i>↓</i></a></section>
-    <section id="about" class="section about-section"><div class="container split-grid"><div><p class="eyebrow">01 / About</p><h2>Engineering the parts that make work <span>flow.</span></h2></div><div class="about-copy"><p class="lead">{{ data.about }}</p><div class="work-note"><span class="note-mark">✦</span><div><p class="eyebrow">How I work</p><p>Understand requirements. Design the solution. Build the interface and APIs. Connect the data. Test, debug, and deliver production-ready functionality.</p></div></div></div></div></section>
-    <section id="skills" class="section skills-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">02 / Toolkit</p><h2>Tools for <span>real work.</span></h2></div><p>Strong foundations, thoughtful interfaces, and a bias toward solving the actual problem.</p></div><div class="skill-grid">@for (skill of data.skills; track skill.group; let i = $index) {<article class="skill-card"><span class="skill-number">0{{ i + 1 }}</span><h3>{{ skill.group }}</h3><div class="tag-list">@for (item of skill.items; track item) {<span>{{ item }}</span>}</div></article>}</div></div></section>
-    <section id="experience" class="section experience-section"><div class="container split-grid"><div><p class="eyebrow">03 / Experience</p><h2>Close to the <span>problem.</span></h2><p class="section-intro">I work across frontend, backend integration, and the data workflows that connect them. The details are where useful software earns trust.</p></div><div class="timeline"><article><span class="timeline-dot"></span><div><p class="eyebrow">Current focus · Editable</p><h3>Full Stack Developer</h3><p>Angular application development, .NET API integration, reactive forms, business workflows, SQL Server data, and real-time application patterns.</p><small>Employer / dates / location to be added</small></div></article><article><span class="timeline-dot"></span><div><p class="eyebrow">Working style</p><h3>From requirement to release</h3><p>Analyze existing architecture, build in small increments, test API boundaries, debug the full flow, and use Git branches to keep delivery clear.</p></div></article></div></div></section>
-    <section id="projects" class="section projects-section"><div class="container"><div class="section-heading"><div><p class="eyebrow">04 / Selected work</p><h2>Systems with a <span>job to do.</span></h2></div><p>Project narratives are kept editable and grounded in the available development context.</p></div><div class="project-grid">@for (project of data.projects; track project.title; let i = $index) {<article class="project-card" [class.featured]="i === 1"><div class="project-top"><span class="project-index">0{{ i + 1 }}</span><span class="project-category">{{ project.category }}</span></div><div class="project-illustration illustration-{{ i + 1 }}"><span>{{ i === 0 ? 'QUEUE' : i === 1 ? 'STORE' : 'VENUE' }}</span><i></i></div><h3>{{ project.title }}</h3><p>{{ project.description }}</p><div class="tag-list">@for (tech of project.stack; track tech) {<span>{{ tech }}</span>}</div><div class="project-footer"><button class="text-button" type="button" (click)="activeProject = i">View case study <span>↗</span></button><a [href]="project.links[0].url">{{ project.links[0].label }} ↗</a></div></article>}</div></div></section>
-    <section class="section highlights-section"><div class="container highlight-wrap"><div><p class="eyebrow">05 / Engineering highlights</p><h2>The craft behind the <span>interface.</span></h2></div><div class="highlight-list">@for (highlight of data.highlights; track highlight; let i = $index) {<div><span>0{{ i + 1 }}</span><p>{{ highlight }}</p></div>}</div></div></section>
-    <section id="contact" class="section contact-section"><div class="container contact-grid"><div><p class="eyebrow">06 / Contact</p><h2>Let's build something <span>useful.</span></h2><p class="section-intro">Have a business problem, a product idea, or a system that needs a clearer next step? Send a note.</p><div class="contact-links"><a [href]="'mailto:' + data.profile.email">{{ data.profile.email }} <span>↗</span></a><a [href]="data.profile.githubUrl">GitHub <span>↗</span></a><a [href]="data.profile.linkedInUrl">LinkedIn <span>↗</span></a></div></div><form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate><label for="name">Name</label><input id="name" formControlName="name" placeholder="Your name"><small *ngIf="contactForm.controls.name.touched && contactForm.controls.name.invalid">Please add your name.</small><label for="email">Email</label><input id="email" type="email" formControlName="email" placeholder="you@example.com"><small *ngIf="contactForm.controls.email.touched && contactForm.controls.email.invalid">Please enter a valid email.</small><label for="message">Message</label><textarea id="message" rows="4" formControlName="message" placeholder="A few words to get us started"></textarea><small *ngIf="contactForm.controls.message.touched && contactForm.controls.message.invalid">Please write at least 10 characters.</small><button class="button button-primary" type="submit" [disabled]="submitting">{{ submitting ? 'Preparing...' : 'Send message' }} <span>↗</span></button><p class="form-status success" *ngIf="sent">Thanks. Your message is ready to send from your email client.</p><p class="form-status error" *ngIf="submitError">Something went wrong. Please use the email link instead.</p></form></div></section>
+<div class="portfolio">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" (click)="closeMenu()"><span aria-hidden="true">PI</span>{{ data.profile.name }}</a>
+      <button class="menu-toggle" type="button" (click)="menuOpen = !menuOpen" [attr.aria-expanded]="menuOpen" aria-controls="site-navigation">{{ menuOpen ? 'Close' : 'Menu' }}</button>
+      <div id="site-navigation" class="nav-links" [class.is-open]="menuOpen">
+        <a href="#projects" (click)="closeMenu()">Work</a>
+        <a href="#experience" (click)="closeMenu()">Experience</a>
+        <a href="#skills" (click)="closeMenu()">Skills</a>
+        <a href="#contact" (click)="closeMenu()">Contact</a>
+        <button class="theme-button" type="button" (click)="toggleTheme()" [attr.aria-pressed]="!isLight">Dark mode</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section id="home" class="hero container">
+      <div class="hero-copy">
+        <p class="eyebrow">{{ data.profile.location }}</p>
+        <h1>{{ data.profile.name }}</h1>
+        <p class="hero-role">{{ data.profile.role }} <span>·</span> Angular &amp; .NET</p>
+        <p class="hero-description">{{ data.profile.description }}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#projects">Explore my work</a>
+          <a class="button button-quiet" [href]="data.profile.resumeUrl" download>Download résumé</a>
+        </div>
+        <div class="profile-links" aria-label="Professional profiles">
+          <a [href]="data.profile.githubUrl">GitHub</a>
+          <a [href]="data.profile.linkedInUrl">LinkedIn</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-labelledby="stack-title">
+        <div class="hero-mark" aria-hidden="true">PI<span>.</span></div>
+        <div class="stack">
+          <h2 id="stack-title">Core stack</h2>
+          <dl>
+            <div><dt>Frontend</dt><dd>Angular · TypeScript</dd></div>
+            <div><dt>Backend</dt><dd>C# · ASP.NET Core</dd></div>
+            <div><dt>Database</dt><dd>SQL Server · EF Core</dd></div>
+          </dl>
+        </div>
+      </aside>
+    </section>
+
+    <section id="projects" class="section projects-section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Selected work</h2>
+        </div>
+        <div class="featured-grid">
+          @for (project of data.projects.slice(0, 2); track project.id) {
+            <article class="project-card">
+              @if (project.preview; as preview) {
+                <div class="project-preview screenshot">
+                  <img [src]="preview.url" [alt]="preview.alt" width="1440" height="900" decoding="async">
+                </div>
+              } @else {
+                <div class="project-preview workflow">
+                  <div class="workflow-card">
+                    <p>Venue onboarding</p>
+                    <ul>
+                      <li><span aria-hidden="true"></span>Venue and contact details</li>
+                      <li><span aria-hidden="true"></span>Banking and GST validation</li>
+                      <li><span aria-hidden="true"></span>Live venue status</li>
+                    </ul>
+                  </div>
+                </div>
+              }
+              <ng-container *ngTemplateOutlet="projectDetails; context: { $implicit: project }"></ng-container>
+            </article>
+          }
+        </div>
+        <h3 class="more-work">More projects</h3>
+        <div class="other-grid">
+          @for (project of data.projects.slice(2); track project.id) {
+            <article class="project-card">
+              <ng-container *ngTemplateOutlet="projectDetails; context: { $implicit: project }"></ng-container>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section experience-section">
+      <div class="container section-grid">
+        <h2>Experience</h2>
+        <div class="timeline">
+          @for (job of data.experience; track job.company) {
+            <article>
+              <p class="eyebrow">{{ job.dates }} · {{ job.location }}</p>
+              <h3>{{ job.company }}</h3>
+              <p class="job-role">Software Developer</p>
+              <ul>
+                @for (contribution of job.contributions; track contribution) { <li>{{ contribution }}</li> }
+              </ul>
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-heading"><h2>Technical skills</h2></div>
+        <div class="skill-grid">
+          @for (skill of data.skills; track skill.group) {
+            <article class="skill-card">
+              <h3>{{ skill.group }}</h3>
+              <p>{{ skill.evidence }}</p>
+              <ul class="tags" aria-label="Technologies">
+                @for (item of skill.items; track item) { <li>{{ item }}</li> }
+              </ul>
+            </article>
+          }
+        </div>
+        <div class="education">
+          <h3>Education</h3>
+          <div>
+            <p>{{ data.education.degree }} · {{ data.education.institution }}</p>
+            <p>{{ data.education.location }} · {{ data.education.year }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section contact-section">
+      <div class="container contact-grid">
+        <div>
+          <h2>Get in touch</h2>
+          <p class="section-intro">For full stack development opportunities, send me an email or connect on LinkedIn.</p>
+          <div class="contact-links" aria-label="Contact links">
+            <a [href]="'mailto:' + data.profile.email">{{ data.profile.email }}</a>
+            <a [href]="data.profile.linkedInUrl">LinkedIn</a>
+          </div>
+        </div>
+        <form class="contact-form" [formGroup]="contactForm" (ngSubmit)="submitContact()" novalidate>
+          <label for="name">Name</label>
+          <input id="name" formControlName="name" autocomplete="name" required
+            [attr.aria-invalid]="contactForm.controls.name.touched && contactForm.controls.name.invalid"
+            [attr.aria-describedby]="contactForm.controls.name.touched && contactForm.controls.name.invalid ? 'name-error' : null">
+          <small id="name-error" *ngIf="contactForm.controls.name.touched && contactForm.controls.name.invalid">Please add your name.</small>
+          <label for="email">Email</label>
+          <input id="email" type="email" formControlName="email" autocomplete="email" required
+            [attr.aria-invalid]="contactForm.controls.email.touched && contactForm.controls.email.invalid"
+            [attr.aria-describedby]="contactForm.controls.email.touched && contactForm.controls.email.invalid ? 'email-error' : null">
+          <small id="email-error" *ngIf="contactForm.controls.email.touched && contactForm.controls.email.invalid">Please enter a valid email.</small>
+          <label for="message">Message</label>
+          <textarea id="message" rows="4" formControlName="message" required
+            [attr.aria-invalid]="contactForm.controls.message.touched && contactForm.controls.message.invalid"
+            [attr.aria-describedby]="contactForm.controls.message.touched && contactForm.controls.message.invalid ? 'message-error' : null"></textarea>
+          <small id="message-error" *ngIf="contactForm.controls.message.touched && contactForm.controls.message.invalid">Please write at least 10 characters.</small>
+          <button class="button button-primary" type="submit">Open email draft</button>
+          <p class="form-status" role="status">{{ draftPrepared ? 'Send the draft from your email app. You can also copy the address on this page.' : '' }}</p>
+        </form>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container footer-main"><div><a class="brand" href="#home">Pratiksha Inje<span></span></a><p>Pratiksha Inje<br>Full Stack Developer</p></div><div class="footer-stack"><span>Angular</span><span>.NET</span><span>SQL Server</span><span>Real-time applications</span></div><div class="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></div><div class="container footer-bottom"><span>© 2026 Pratiksha Inje</span><span>Built with intention.</span></div></footer>
-  <div class="modal-backdrop" *ngIf="activeProject !== null" (click)="activeProject = null"><article class="case-modal" *ngIf="activeProject !== null" (click)="$event.stopPropagation()"><button class="modal-close" type="button" (click)="activeProject = null" aria-label="Close case study">×</button><p class="eyebrow">Case study / 0{{ activeProject + 1 }}</p><h2>{{ data.projects[activeProject].title }}</h2><div class="case-content">@for (paragraph of data.projects[activeProject].caseStudy; track paragraph) {<p>{{ paragraph }}</p>}</div><div class="tag-list">@for (feature of data.projects[activeProject].features; track feature) {<span>{{ feature }}</span>}</div></article></div>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a href="#home">{{ data.profile.name }}</a>
+      <span>{{ data.profile.role }} · {{ data.profile.location }}</span>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+
+  <ng-template #projectDetails let-project>
+    <div class="project-details">
+      <p class="eyebrow">{{ project.category }}</p>
+      <h3>{{ project.title }}</h3>
+      <p class="project-description">{{ project.description }}</p>
+      <ul class="tags" aria-label="Technologies used">
+        @for (tech of project.stack; track tech) { <li>{{ tech }}</li> }
+      </ul>
+      <div class="project-actions">
+        <button #caseTrigger class="button button-quiet" type="button"
+          [attr.aria-label]="'View case study for ' + project.title"
+          (click)="openCaseStudy(project, caseDialog, caseTrigger)">View case study</button>
+        @if (project.sourceUrl; as source) { <a class="project-source" [href]="source">View source on GitHub</a> }
+      </div>
+    </div>
+  </ng-template>
+
+  <dialog #caseDialog class="case-modal" aria-labelledby="case-study-title" (close)="onCaseStudyClose()">
+    <form method="dialog" class="dialog-controls">
+      <button class="button button-quiet" type="submit" autofocus>Close</button>
+    </form>
+    @if (activeProject; as project) {
+      <p class="eyebrow">{{ project.category }}</p>
+      <h2 id="case-study-title">{{ project.title }}</h2>
+      <div class="case-content">
+        @for (part of project.caseStudy; track part.title) {
+          <section><h3>{{ part.title }}</h3><p>{{ part.text }}</p></section>
+        }
+        @if (project.sourceUrl; as source) { <a class="project-source" [href]="source">View source on GitHub</a> }
+      </div>
+    }
+  </dialog>
 </div>

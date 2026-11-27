@@ -25,7 +25,7 @@ describe('AppComponent', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('.NET & Angular');
-    expect(compiled.textContent).toContain('Goods & Venue Store Management System');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Pratiksha Inje');
+    expect(compiled.textContent).toContain('BITMart');
   });
 });

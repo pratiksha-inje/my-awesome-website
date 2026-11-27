@@ -1,44 +1,26 @@
 # Pratiksha Inje | Developer Portfolio
 
-A responsive Angular portfolio for Pratiksha Inje, a Full Stack Developer focused on Angular, .NET, Web APIs, SQL Server, real-time systems, and business applications.
+A standalone Angular 17 portfolio for Pratiksha Inje, a full stack developer working with Angular, ASP.NET Core, SQL Server, SignalR, and Capacitor.
 
-## Setup
+## Run locally
 
-```bash
-npm install
+```powershell
+npm ci
 npm start
 ```
 
-Open `http://localhost:4200/`. Create a production bundle with `npm run build`.
+Open [http://localhost:4200](http://localhost:4200). Update profile, experience, skills, education, projects, and links in [portfolio.data.ts](src/app/portfolio.data.ts). The contact form validates the fields and opens a draft in the visitor's email app.
 
-The portfolio is frontend-only. No backend endpoint is assumed. Contact submissions use a local validation flow and the configurable email/social links in `src/app/portfolio.data.ts`.
+## Selected work
 
-## Architecture
+- **UrbanMart** — Angular commerce, an ASP.NET Core API, B2B credit and invoicing, accounting reports, and a read-only MCP server. The portfolio includes a screenshot of its development catalog and a link to the source. [UrbanMart repository](https://github.com/pratiksha-inje/my-awesome-website/tree/master)
+- **BITMart** — Angular venue onboarding with Reactive Forms, REST APIs, SignalR status updates, and an Android APK built with Capacitor.
 
-The app is a standalone Angular 17 application with a centralized content model:
+## Build and test
 
-```text
-Angular UI -> portfolio.data.ts
-Angular reactive form -> configurable mail/contact boundary
-Business application reference architecture: Angular UI -> .NET Web API -> SQL Server
+```powershell
+npm run build -- --configuration production --base-href=/my-awesome-website/
+npm test -- --watch=false --browsers=ChromeHeadless
 ```
 
-All profile, skills, experience, project, social, resume, education, and certification content is kept in `src/app/portfolio.data.ts`.
-
-## Stack
-
-![Angular](https://img.shields.io/badge/Angular-17-DD0031?logo=angular&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.4-3178C6?logo=typescript&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS-responsive-1572B6?logo=css3&logoColor=white)
-
-## Project evidence
-
-The available repository contained Angular starter applications but no inspectable .NET controllers, SignalR hubs, database entities, or domain services. The project entries are therefore editable portfolio narratives based on the work supplied in the brief and do not claim unavailable metrics or employer details.
-
-## Configuration placeholders
-
-Update `src/app/portfolio.data.ts` with the real email, GitHub URL, LinkedIn URL, resume path, employer history, education, certifications, and live project links before publishing.
-
-## Deployment
-
-Live portfolio: `https://your-domain.example/`
+The production files are in `dist/portfolio/browser/`. The GitHub Pages workflow builds from `portfolio-site`.
